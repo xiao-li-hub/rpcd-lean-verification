@@ -1,6 +1,6 @@
 name = "merged_rpcd_audit"
-version = "0.3.0"
-defaultTargets = ["MergedRpcdAudit"]
+version = "0.5.0"
+defaultTargets = ["RpcdV5"]
 [leanOptions]
 relaxedAutoImplicit = false
 weak.linter.mathlibStandardSet = true
@@ -12,3 +12,6 @@ rev = "v4.33.1"
 
 [[lean_lib]]
 name = "MergedRpcdAudit"
+
+[[lean_lib]]
+name = "RpcdV5"

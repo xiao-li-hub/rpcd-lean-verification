@@ -1,92 +1,78 @@
 # RPCD Lean verification
 
-This repository contains the Lean 4 verification accompanying the manuscript
-*Tight Complexity of Randomly Permuted Coordinate Descent*.
+Lean 4 verification accompanying **Tight Complexity of Randomly Permuted
+Coordinate Descent**, by Xiao Li and Ruoyu Sun.
 
-The current tagged snapshot, `paper-v3`, corresponds to manuscript version 3.
-The `main` branch will track the newest maintained verification.
+`paper-v5` is the manuscript-v5 snapshot (general smooth strongly convex
+objectives). `main` tracks the maintained development. The historical
+`paper-v3` tag is unchanged. This repository is currently private.
 
-## Verify
+## Run the verification
 
-Install [elan](https://github.com/leanprover/elan), clone this repository, and
-run from its root:
+Install [elan](https://github.com/leanprover/elan), clone this repository,
+and run in its root:
 
 ```sh
-lake update
 lake exe cache get
 lake build
+lake env lean RpcdV5/AxiomAudit.lean
 ```
 
-A successful check ends with:
+Use the committed `lean-toolchain` and `lake-manifest.json`; there is no
+need to run `lake update`. Lean is pinned to **4.33.1**, and Mathlib to
+commit **0df444a360eaa60ab8c11dca51a86af692955474**. A successful build ends
+with `Build completed successfully`. The job count depends on the cache.
 
-```text
-Build completed successfully (8730 jobs).
-```
+The default target is `RpcdV5`. All proofs are checked by Lean's kernel.
+The axiom audit should report only the standard foundations
+`propext`, `Classical.choice`, and `Quot.sound` (or a subset), never
+`sorryAx` or a project-specific axiom.
 
-The Lean toolchain and Mathlib revision are pinned by `lean-toolchain`,
-`lakefile.toml`, and `lake-manifest.json`. Generated `.lake/` files are not
-stored in the repository.
+## What is verified
 
-## Scope
+The new development proves the analytic Moreau-envelope argument from
+genuine gradients and coordinate smoothness/strong-convexity assumptions.
+It constructs the restricted minimizer and proves attainment, uniqueness,
+optimality, and the envelope's infimum interpretation. It then proves:
 
-The default target imports all manuscript-facing modules through
-`MergedRpcdAudit.lean`. The development verifies the principal RPCD upper
-bound, matching worst-case lower constructions, RCD comparison, random-
-reshuffling transfer algebra, Euclidean obstruction, and supporting finite
-matrix identities. `MergedRpcdAudit/AxiomAudit.lean` reports the assumptions
-of representative headline theorems.
+- diagonal normalization and update conjugacy;
+- the actual uniform-permutation RPCD expectation bound;
+- exact finite-dimensional RPCD and RCD lower examples;
+- literal dimension-free worst-case suprema and least integer stopping
+  times, including the exact ceiling bounds and uniform complexity constants;
+- the quadratic specialization and averaged inverse Gauss–Seidel inequalities;
+- the abstract random-sweep comparison and its weakly convex application;
+- exact one-epoch convergence at the normalized endpoint `mu = 1`.
 
-Liu's external random-reshuffling theorem is supplied as an explicit
-hypothesis; the algebra transferring it to exact RPCD is checked here.
-Literature and novelty claims are outside the formalization.
+See **[CLAIM_MAP.md](CLAIM_MAP.md)** for manuscript labels, theorem names,
+and the precise formalization boundary. Lean does not check prose,
+novelty, citations, or automatically compare the TeX with the encoded math.
 
-## Manuscript claim map
+`MergedRpcdAudit/` contains reusable checked helpers and historical v3
+results. Their presence does not claim that v3's Euclidean-obstruction or
+fixed-instance comparison sections are part of v5.
 
-The namespace prefix `MergedRpcdAudit.` is omitted below.
+## Size and maintenance
 
-| Manuscript claim | Principal Lean declarations |
-|---|---|
-| Averaged inverse--Gauss--Seidel inequality and finite-epoch RPCD upper bound | `averagedInverseGram_lower_fixedL`, `rpcdExpectedEnergy_exact`, `rpcdKEpochExpectedEnergy_sharp` |
-| Dimension-free RPCD factor and logarithmic accuracy threshold | `rpcdKEpochExpectedEnergy_barRho`, `rpcdKEpochExpectedEnergy_barRho_le_epsilon` |
-| Matching worst-case RPCD lower factor | `simplexAverageExpectedRatio_tendsto`, `equiParallelExpectedRatio_tendsto`, `rpcd_uniform_factor_ge_two_constructions` |
-| Equal-work RCD upper bound and limiting lower factor | `rcd_expected_energy_nK_upper`, `rcdFunctionValueRatioMoment_nK_tendsto`, `rcd_limit_le_of_deterministic_dimensionwise_upper` |
-| Factor-four worst-case accuracy-threshold comparison | `ceil_rpcdKappaThreshold_le_four_ceil_rcdKappaLowerThreshold`, `factor_four_stopping_time_of_bounds` |
-| Fixed-horizon RPCD advantage on the common equicorrelation family | `rpcd_relative_expected_energy_eq_simplexAverage`, `eventually_every_zero_sum_unit_rpcd_strictly_better_than_rcd` |
-| No dimension-free finite-time Euclidean-distance bound | `eventually_equiExpectedEuclideanRatio_sqrt_lower`, `no_dimension_free_equiExpectedEuclideanRatio` |
-| Transfer from the cited relaxed reshuffling estimate to exact RPCD | `epoch_budget_of_component_bounds`, `exact_drop_ge_relaxed_drop_fraction_of_expansion`, `exact_contraction_one_sixth_from_epoch_budget` |
-| Exact rational counterexample to the proposed sharp one-epoch inequality | `sharp_ratio_exceeds_rho`, `sharp_all_permutation_energy_ratio` |
+Only source and small configuration files belong in the package. `.lake/`,
+Mathlib downloads, generated objects, and the Lean toolchain are excluded.
+Those reproducible dependencies can occupy several GB locally; they are
+not the size of these verification sources.
 
-## Formalization boundary
-
-The table identifies the principal declarations corresponding to manuscript
-claims; supporting definitions and lemmas are omitted. The development
-represents finite uniform permutation/update averages and recursively nested
-expectations directly in Lean. It is not a line-by-line formalization of the
-paper.
-
-The following remain outside the formalization:
-
-- literature, novelty, exposition, and typesetting claims;
-- the Jacobi change of variables for a general non-unit-diagonal Hessian;
-- the routine Jensen first-moment corollary and the factor `1/2` converting
-  quadratic energy to function value;
-- literal `sup`/`sSup` definitions for every manuscript worst-case quantity
-  (the uniform-bound implications used in the proofs are checked instead);
-- Liu's random-reshuffling theorem itself, whose epoch inequality is supplied
-  as an explicit hypothesis; the subsequent relaxed-to-exact transfer is
-  checked; and
-- high-probability reshuffling results, which are not claimed in the
-  manuscript.
-
-`MergedRpcdAudit/AxiomAudit.lean` prints the assumptions of representative
-headline declarations. The checked declarations use only Lean/Mathlib's
-standard logical foundations and no project-specific axioms or unproved
-placeholders. As with any formalization, this map makes the correspondence
-auditable but does not eliminate the possibility of a mismatch between an
-encoded statement and its intended manuscript counterpart.
+For later manuscript revisions, update the proofs and claim map, rerun
+the three commands above, and create a new manuscript tag. Do not move
+an already cited tag. Cite a tag for a stable snapshot and `main` only
+for the latest development. A spelling-only manuscript change need not
+change a theorem, but the claim map should identify the checked version.
 
 ## Citation
 
-Until the manuscript receives an arXiv identifier, cite the tagged repository
-snapshot given in `CITATION.cff`. The arXiv identifier will be added after the
-manuscript is announced.
+Xiao Li and Ruoyu Sun. *Lean verification for Tight Complexity of Randomly
+Permuted Coordinate Descent*. Manuscript-v5 snapshot, 2026.
+
+Stable citation link:
+<https://github.com/xiao-li-hub/rpcd-lean-verification/tree/paper-v5>
+
+Machine-readable metadata is in `CITATION.cff`. The link becomes publicly
+readable only when the authors make the repository public. No arXiv
+submission is performed by this development.
