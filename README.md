@@ -3,9 +3,10 @@
 Lean 4 verification accompanying **Tight Complexity of Randomly Permuted
 Coordinate Descent**, by Xiao Li and Ruoyu Sun.
 
-`paper-v5` is the manuscript-v5 snapshot (general smooth strongly convex
-objectives). `main` tracks the maintained development. The historical
-`paper-v3` tag is unchanged. This repository is currently private.
+`paper-v5-r1` is the current snapshot for the revised manuscript v5
+(general smooth strongly convex objectives). `main` tracks this maintained
+development. The initial `paper-v5` and historical `paper-v3` tags remain
+unchanged. This repository is currently private.
 
 ## Run the verification
 
@@ -40,6 +41,8 @@ optimality, and the envelope's infimum interpretation. It then proves:
 - exact finite-dimensional RPCD and RCD lower examples;
 - literal dimension-free worst-case suprema and least integer stopping
   times, including the exact ceiling bounds and uniform complexity constants;
+- the simplified complexity comparison in the revised manuscript's stated
+  nontrivial-accuracy, fixed-conditioning-margin regime;
 - the quadratic specialization and averaged inverse Gauss–Seidel inequalities;
 - the abstract random-sweep comparison and its weakly convex application;
 - exact one-epoch convergence at the normalized endpoint `mu = 1`.
@@ -51,6 +54,8 @@ novelty, citations, or automatically compare the TeX with the encoded math.
 `MergedRpcdAudit/` contains reusable checked helpers and historical v3
 results. Their presence does not claim that v3's Euclidean-obstruction or
 fixed-instance comparison sections are part of v5.
+The default build verifies v5; the historical suite can also be checked
+with `lake build MergedRpcdAudit`.
 
 ## Size and maintenance
 
@@ -68,10 +73,10 @@ change a theorem, but the claim map should identify the checked version.
 ## Citation
 
 Xiao Li and Ruoyu Sun. *Lean verification for Tight Complexity of Randomly
-Permuted Coordinate Descent*. Manuscript-v5 snapshot, 2026.
+Permuted Coordinate Descent*. Revised manuscript-v5 snapshot (`paper-v5-r1`), 2026.
 
 Stable citation link:
-<https://github.com/xiao-li-hub/rpcd-lean-verification/tree/paper-v5>
+<https://github.com/xiao-li-hub/rpcd-lean-verification/tree/paper-v5-r1>
 
 Machine-readable metadata is in `CITATION.cff`. The link becomes publicly
 readable only when the authors make the repository public. No arXiv

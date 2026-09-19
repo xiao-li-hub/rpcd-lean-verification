@@ -2,6 +2,7 @@ import RpcdV5.Normalization
 import RpcdV5.Permutation
 import RpcdV5.Upper
 import RpcdV5.WorstCase
+import RpcdV5.StandardRegime
 import RpcdV5.QuadraticMoments
 import RpcdV5.QuadraticWorstCase
 import RpcdV5.QuadraticBound

@@ -1,5 +1,6 @@
 import RpcdV5.Normalization
 import RpcdV5.WorstCase
+import RpcdV5.StandardRegime
 import RpcdV5.QuadraticMoments
 import RpcdV5.QuadraticWorstCase
 import RpcdV5.QuadraticBound
@@ -28,6 +29,8 @@ There must be no sorryAx or project-specific axioms. -/
 #print axioms RpcdV5.rcd_benchmark_complexity
 #print axioms RpcdV5.rpcd_complexity_uniform_constants
 #print axioms RpcdV5.rcd_complexity_uniform_constants
+#print axioms RpcdV5.rpcd_complexity_standard_regime
+#print axioms RpcdV5.rcd_complexity_standard_regime
 #print axioms RpcdV5.quadratic_expected_squared_norm
 #print axioms RpcdV5.quadratic_expected_norm
 #print axioms RpcdV5.quadraticRpcdWorstCase_bounds

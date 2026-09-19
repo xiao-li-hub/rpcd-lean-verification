@@ -1,11 +1,13 @@
 # Manuscript-v5 claim map
 
-Checked manuscript: `RPCD-Paper-v5/RPCD-Paper-v5.tex`, received 2026-09-19.
+Checked manuscript: revised `RPCD-Paper-v5/RPCD-Paper-v5.tex`,
+received 2026-09-19 (the authors' 22:46 local revision).
+Verification snapshot: `paper-v5-r1`; this is still manuscript version 5.
 Title: *Tight Complexity of Randomly Permuted Coordinate Descent*.
 Authors: Xiao Li and Ruoyu Sun.
 
-SHA-256 of the unchanged TeX:
-`21c75f58b7ec072617aedf8aabdf678765f46f2b26f0f1db7353544f17d7f005`.
+SHA-256 of the reviewed TeX (not edited by this verification update):
+`95bac645463c96dd65ed24092b75ec4f84bc6b2c16918b1da5a6ff5d6daa9b7d`.
 SHA-256 of `RPCD-Paper.bib`:
 `5ebeaed4181c40f643606dd2ab021818ebb2d716b05471fec38b5d8355fb2b31`.
 
@@ -28,6 +30,7 @@ satisfy the desired rate.
 | `cor:rpcd-minimax-complexity-paper` | `rpcd_benchmark_complexity`, `rpcd_complexity_uniform_constants` — `WorstCase.lean` |
 | General RCD upper bound and actual same-example lower bound | `Model.rcd_epoch_upper`, `sparseRcdExpectedEnergy_exact`, `sparse_rcd_markov_eq`, `sparseProblem_rcdRatio_exact` |
 | `thm:rcd-benchmark-paper` | `rcdWorstCase_lower`, `rcdWorstCase_upper`, `rcd_benchmark_complexity`, `rcd_complexity_uniform_constants` |
+| Simplified comparison following `thm:rcd-benchmark-paper`, with fixed `delta > 0`, `kappa >= 1+delta` and `kappa log(1/eps) >= 1` | `rpcd_complexity_standard_regime`, `rcd_complexity_standard_regime` — `StandardRegime.lean` |
 | Quadratic analytic model and both moments in `cor:quadratic-specialization-paper` | `quadratic_model`, `quadratic_expected_squared_norm`, `quadratic_expected_norm` — `Quadratic.lean`, `QuadraticMoments.lean` |
 | Worst-case bounds restricted to quadratics | `quadraticRpcdWorstCase_bounds`, `quadraticRpcd_complexity_bounds` — `QuadraticWorstCase.lean` |
 | Exact quadratic Moreau resolvent | `quadratic_gap_resolvent`, `quadratic_sweep_resolvent_decrease` — `Quadratic.lean` |
@@ -66,6 +69,13 @@ two-sided order constants `1/6` and `1` for the same expression.
 Thus the formalization does not assert a uniform unrounded
 `Theta(log(1/eps)/mu)` statement for all accuracies or all `mu < 1`.
 
+The revised comparison paragraph also states the simplified order when
+`t = log(1/eps)/mu >= 1` and `1/mu >= 1+delta` for a fixed `delta > 0`.
+`StandardRegime.lean` checks this consequence directly. This retains
+the manuscript's compact headline notation while recording its precise
+mathematical meaning in the formal theorems; no additional parameter
+notation is required in the abstract by this claim map.
+
 The quadratic matrix hypotheses are stated directly as positive
 definiteness, unit diagonal and `mu I <= Q` in quadratic-form order,
 rather than choosing an eigenvalue-enumeration convention. Admissible
@@ -90,14 +100,22 @@ identities are reused from `MergedRpcdAudit/`.
 Humans must still check the correspondence between the Lean definitions
 and the intended mathematical statements. Lean does not parse or certify
 the TeX, bibliography, literature comparisons, novelty, priority, or prose.
-The unchanged manuscript's unqualified headline asymptotics and localized
-notation/wording errors are not endorsed by compiling this package. The
-separate review report lists them for the authors.
+The concise complexity headlines are read with the regimes stated in the
+body and formal theorems. Editorial revisions, such as the correction
+`norm_Q(x)^2 = 2 f(x)` and calling the quadratic stopping estimate an
+upper bound, do not alter the already checked core proofs.
 
 No exact best leading constant, strict universal RPCD advantage over
 RCD, or uniform near-`mu=1` RPCD Theta conclusion is asserted. Those
 claims are not established by v5. Historical v3-only claims remain
 available under `paper-v3`; they are not a substitute for this map.
+
+The manuscript's formal-verification paragraph still mentions a
+fixed-horizon comparison and a Euclidean obstruction. Those are retained
+historical results in `MergedRpcdAudit/`, not new v5 manuscript claims.
+The current v5 coverage is the table above. The first `paper-v5` snapshot
+remains valid for its original manuscript hash; use `paper-v5-r1` to
+identify this revised manuscript exactly.
 
 `AxiomAudit.lean` prints logical dependencies of the principal endpoints.
 No project-specific axioms, `sorry`, `admit`, or `native_decide` are used

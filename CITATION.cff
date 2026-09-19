@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite this repository together with the associated manuscript."
 title: "Lean verification for Tight Complexity of Randomly Permuted Coordinate Descent"
-version: "paper-v5"
+version: "paper-v5-r1"
 date-released: 2026-09-19
 authors:
   - family-names: "Li"
