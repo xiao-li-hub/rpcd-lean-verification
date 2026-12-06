@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# The analytic ingredient for the v5 random-sweep theorem
+# The analytic ingredient for the random-sweep theorem
 
 The objective and gradient are genuine functions on Euclidean space.  The model
 records the Fréchet derivative, the coordinate upper model, and the first-order
@@ -13,7 +13,7 @@ transfer or proximal optimality condition is assumed.
 open scoped BigOperators RealInnerProductSpace
 open Set Filter
 
-namespace RpcdV5
+namespace Rpcd
 
 noncomputable section
 
@@ -394,4 +394,4 @@ theorem full_gap_strong_convexity {n} {f : Space n → ℝ} {g μ}
   nlinarith
 
 end
-end RpcdV5
+end Rpcd

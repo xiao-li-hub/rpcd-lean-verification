@@ -1,9 +1,9 @@
-import RpcdV5.Upper
-import RpcdV5.LowerModel
-import RpcdV5.Permutation
+import Rpcd.Upper
+import Rpcd.LowerModel
+import Rpcd.Permutation
 
 /-! The lower witness uses exactly the same random sweep as the general theorem. -/
-namespace RpcdV5
+namespace Rpcd
 open Finset BigOperators
 noncomputable section
 
@@ -34,4 +34,4 @@ theorem sparse_rpcd_expected_ratio (r : ℝ) (hr : 0 < r) (hr1 : r < 1) (K : ℕ
     using sparseExpectedRatio_exact r hr hr1 K
 
 end
-end RpcdV5
+end Rpcd

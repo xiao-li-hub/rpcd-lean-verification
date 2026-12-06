@@ -1,8 +1,8 @@
-import RpcdV5.Quadratic
-import RpcdV5.Moments
+import Rpcd.Quadratic
+import Rpcd.Moments
 
 /-! Both moments in the quadratic corollary, for the actual random iterates. -/
-namespace RpcdV5
+namespace Rpcd
 open MergedRpcdAudit Matrix
 noncomputable section
 
@@ -43,4 +43,4 @@ theorem quadratic_expected_squared_norm {n : â„•} (Q : Matrix (Fin n) (Fin n) â„
   linarith
 
 end
-end RpcdV5
+end Rpcd

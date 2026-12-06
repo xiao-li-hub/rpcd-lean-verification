@@ -1,4 +1,4 @@
-import RpcdV5.Upper
+import Rpcd.Upper
 import MergedRpcdAudit.RpcdUpperEndToEnd
 
 /-! # The analytic quadratic specialization and its Moreau envelope
@@ -8,7 +8,7 @@ theorem, with its genuine gradient.  The resolvent formula is derived from
 the actual proximal minimizer's optimality condition.
 -/
 
-namespace RpcdV5
+namespace Rpcd
 
 open Matrix MergedRpcdAudit
 open scoped BigOperators InnerProductSpace RealInnerProductSpace ContDiff
@@ -180,4 +180,4 @@ theorem quadratic_sweep_resolvent_decrease {n : ℕ}
   exact h
 
 end
-end RpcdV5
+end Rpcd

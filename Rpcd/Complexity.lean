@@ -1,7 +1,7 @@
 import Mathlib
-import RpcdV5.Lower
-import RpcdV5.Rcd
-import RpcdV5.Upper
+import Rpcd.Lower
+import Rpcd.Rcd
+import Rpcd.Upper
 
 /-!
 # Exact stopping thresholds and uniform scalar complexity estimates
@@ -12,7 +12,7 @@ is below the prescribed tolerance. The general comparison lemma is a bridge
 from established upper/lower ratio bounds, not an assumed convergence theorem.
 -/
 
-namespace RpcdV5
+namespace Rpcd
 
 noncomputable section
 
@@ -166,4 +166,4 @@ theorem sparseBeta_log_threshold_lower {mu mu0 eps : ℝ}
 
 end
 
-end RpcdV5
+end Rpcd

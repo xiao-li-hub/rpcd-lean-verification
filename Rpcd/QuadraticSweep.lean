@@ -1,5 +1,5 @@
-import RpcdV5.Quadratic
-import RpcdV5.Permutation
+import Rpcd.Quadratic
+import Rpcd.Permutation
 import MergedRpcdAudit.RpcdUpperEndToEnd
 
 /-! The concrete triangular solve equals the actual sequential coordinate updates. -/
@@ -7,7 +7,7 @@ import MergedRpcdAudit.RpcdUpperEndToEnd
 open scoped BigOperators
 open Matrix MergedRpcdAudit
 
-namespace RpcdV5
+namespace Rpcd
 noncomputable section
 
 def quadraticCoordinate {n} (Q : Matrix (Fin n) (Fin n) ℝ)
@@ -145,4 +145,4 @@ theorem quadratic_sweepAverage_exact {n} (Q : Matrix (Fin n) (Fin n) ℝ)
   ring
 
 end
-end RpcdV5
+end Rpcd

@@ -3,7 +3,7 @@ import MergedRpcdAudit.RcdFull
 import MergedRpcdAudit.RateConstants
 
 /-!
-# The v5 RCD benchmark for general strongly convex functions
+# The RCD benchmark for general strongly convex functions
 
 The analytic hypotheses below are precisely the normalized first-order
 strong-convexity and coordinate-smoothness inequalities. `g` is the gradient
@@ -12,7 +12,7 @@ is assumed. Expectations enumerate the complete tree of independent uniform
 coordinate choices using `finiteMarkovAverage`.
 -/
 
-namespace RpcdV5
+namespace Rpcd
 
 open BigOperators MergedRpcdAudit
 
@@ -25,7 +25,7 @@ def rcdCoordinateStep {n : ℕ} (g : RcdSpace n → RcdSpace n)
   x - g x i • EuclideanSpace.single i 1
 
 /-- Gradient domination, proved directly from the strong-convexity model
-at the minimizer; this also verifies the square-completion step in v5. -/
+at the minimizer; this also verifies the square-completion step in the RCD argument. -/
 theorem gradient_gap_from_first_order
     {n : ℕ} (f : RcdSpace n → ℝ) (g : RcdSpace n → RcdSpace n)
     {mu : ℝ} (hmu : 0 < mu)
@@ -182,4 +182,4 @@ theorem rcd_upper_accuracy_sufficient
 
 end
 
-end RpcdV5
+end Rpcd

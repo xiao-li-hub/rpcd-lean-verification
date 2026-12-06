@@ -1,5 +1,5 @@
-import RpcdV5.WorstCase
-import RpcdV5.Quadratic
+import Rpcd.WorstCase
+import Rpcd.Quadratic
 
 /-!
 # The literal strongly convex quadratic subclass
@@ -11,7 +11,7 @@ so the same lower and upper factors apply without any structural restriction
 on the Hessian.
 -/
 
-namespace RpcdV5
+namespace Rpcd
 
 open Matrix MergedRpcdAudit
 open scoped BigOperators
@@ -181,4 +181,4 @@ theorem quadraticRpcd_complexity_bounds {mu eps : ℝ}
 
 end
 
-end RpcdV5
+end Rpcd

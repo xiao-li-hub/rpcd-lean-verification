@@ -7,7 +7,7 @@ The sampling rule chooses a uniform element of the remaining finite set,
 updates it, and removes it. All expectations are finite sums.
 -/
 
-namespace RpcdV5
+namespace Rpcd
 
 open Finset BigOperators
 
@@ -249,4 +249,4 @@ theorem epochAverage_geometric (step : ι → X → X) (S : Finset ι)
       _ = q ^ (K + 1) * φ x := by rw [pow_succ]; ring
 
 end
-end RpcdV5
+end Rpcd

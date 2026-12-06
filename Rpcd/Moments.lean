@@ -1,8 +1,8 @@
-import RpcdV5.Upper
-import RpcdV5.MoreauAnalysis
+import Rpcd.Upper
+import Rpcd.MoreauAnalysis
 
 /-! Actual first-moment and weakly-convex consequences, not additional premises. -/
-namespace RpcdV5
+namespace Rpcd
 open Finset BigOperators
 noncomputable section
 variable {ι X : Type*} [DecidableEq ι]
@@ -99,4 +99,4 @@ theorem weakly_convex_random_sweep {n : ℕ} {f : Space n → ℝ} {g : Space n 
     (by linarith) (by linarith) S x
 
 end
-end RpcdV5
+end Rpcd

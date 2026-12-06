@@ -1,9 +1,9 @@
-import RpcdV5.Rcd
-import RpcdV5.Moreau
+import Rpcd.Rcd
+import Rpcd.Moreau
 
 /-! # Connecting the RCD benchmark to the common analytic model -/
 
-namespace RpcdV5
+namespace Rpcd
 
 open MergedRpcdAudit
 
@@ -64,4 +64,4 @@ theorem Model.rcd_epoch_upper
 
 end
 
-end RpcdV5
+end Rpcd

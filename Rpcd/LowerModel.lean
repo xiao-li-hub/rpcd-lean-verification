@@ -1,10 +1,10 @@
-import RpcdV5.Lower
-import RpcdV5.Moreau
+import Rpcd.Lower
+import Rpcd.Moreau
 
 /-! The concrete lower example satisfies the same analytic Euclidean model
 used by the general-function upper theorem. -/
 
-namespace RpcdV5
+namespace Rpcd
 
 open scoped BigOperators RealInnerProductSpace ContDiff
 
@@ -90,4 +90,4 @@ theorem sparseEuclidean_initial_pos (r : ℝ) (hr : 0 ≤ r) (hr1 : r < 1) :
   norm_num [sparseU] at h0
 
 end
-end RpcdV5
+end Rpcd

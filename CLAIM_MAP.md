@@ -1,17 +1,16 @@
-# Manuscript-v5 claim map
+# Manuscript claim map
 
-Checked manuscript: revised `RPCD-Paper-v5/RPCD-Paper-v5.tex`,
-received 2026-09-19 (the authors' 22:46 local revision).
-Verification snapshot: `paper-v5-r1`; this is still manuscript version 5.
+Checked manuscript: `RPCD-Paper-v6/RPCD-Paper-v6.tex`, reviewed 2026-12-06.
+Repository: <https://github.com/xiao-li-hub/rpcd-lean-verification>.
 Title: *Tight Complexity of Randomly Permuted Coordinate Descent*.
 Authors: Xiao Li and Ruoyu Sun.
 
-SHA-256 of the reviewed TeX (not edited by this verification update):
-`95bac645463c96dd65ed24092b75ec4f84bc6b2c16918b1da5a6ff5d6daa9b7d`.
+SHA-256 of the reviewed TeX:
+`8ad51f6bfc8156a94b3708171e34cb90eb297da60bff017e4dd935ad750894ad`.
 SHA-256 of `RPCD-Paper.bib`:
-`5ebeaed4181c40f643606dd2ab021818ebb2d716b05471fec38b5d8355fb2b31`.
+`cafdc66b144bb80589bf6fa319d8d237ac1729d182bfc85d4f1d09156a0488fb`.
 
-The namespace `RpcdV5.` is omitted below. Labels identify claims despite
+The namespace `Rpcd.` is omitted below. Labels identify claims despite
 changes in typeset numbering. All expectations are actual finite sums
 for the stated sampling process, not unspecified quantities assumed to
 satisfy the desired rate.
@@ -19,6 +18,8 @@ satisfy the desired rate.
 | Manuscript location | Kernel-checked declarations / module |
 |---|---|
 | Diagonal normalization; weighted strong convexity; coordinate steps | `WeightedModel.normalized`, `strong_parameter_iff`, `normalized_function_gap`, `update_conjugacy` — `Normalization.lean` |
+| Uniform one-coordinate expected decrease with the original stepsizes `1/L_i` and the coarse Euclidean estimate | `weighted_rcd_one_step`, `norm_sq_div_le_weighted_sum` — `WeightedDescent.lean` |
+| Maximum normalized Euclidean modulus, original weighted modulus, and condition-number comparison | `maximalParameter_isGreatest`, `le_maximalParameter_iff`, `normalized_maximalParameter_weighted`, `normalized_condition_comparison` — `ParameterNormalization.lean` |
 | Restricted envelope, attained unique proximal point, optimality | `exists_restricted_min`, `restricted_min_unique`, `restricted_min_optimality`, `envelope_eq_sInf` — `Moreau.lean` |
 | Envelope transfer and averaged remainder in `lem:moreau-epoch-paper` | `envelope_transfer`, `gap_transfer`, `remainder_sum_nonneg`, `moreau_random_sweep` — `Moreau.lean`, `Upper.lean` |
 | Actual uniform permutation and first-coordinate recursion | `orderProbability_uniform`, `sweepAverage_permutations`, `sweepAverage_univ_permutations` — `Sampling.lean`, `Permutation.lean` |
@@ -69,21 +70,28 @@ two-sided order constants `1/6` and `1` for the same expression.
 Thus the formalization does not assert a uniform unrounded
 `Theta(log(1/eps)/mu)` statement for all accuracies or all `mu < 1`.
 
-The revised comparison paragraph also states the simplified order when
+The comparison paragraph also states the simplified order when
 `t = log(1/eps)/mu >= 1` and `1/mu >= 1+delta` for a fixed `delta > 0`.
-`StandardRegime.lean` checks this consequence directly. This retains
-the manuscript's compact headline notation while recording its precise
-mathematical meaning in the formal theorems; no additional parameter
-notation is required in the abstract by this claim map.
+`StandardRegime.lean` checks this consequence directly.
 
 The quadratic matrix hypotheses are stated directly as positive
 definiteness, unit diagonal and `mu I <= Q` in quadratic-form order,
-rather than choosing an eigenvalue-enumeration convention. Admissible
-strong-convexity parameters are encoded by their defining inequalities;
-the scalar supremum defining the *largest* parameter is not separately
-named. `strong_parameter_iff` proves every admissible parameter is
-preserved by diagonal normalization, and `Model.parameter_le_one`
-proves the normalized cap.
+rather than choosing an eigenvalue-enumeration convention. `maximalParameter`
+is the supremum of the admissible first-order lower parameters of a fixed
+objective. In positive dimension it is attained under the normalized model.
+`normalized_condition_comparison` proves that an original Euclidean parameter
+`p > 0` implies `p / max_i L_i <= maximalParameter <= 1` after normalization
+and `1 / maximalParameter <= (max_i L_i) / p`.
+
+For the dimension-free supremum, the threshold `mu` is fixed across all
+admitted functions. Membership requires the fixed function's maximal modulus
+to be at least `mu`. In the manuscript this condition is `mu(f) >= mu`.
+`le_maximalParameter_iff` proves its equivalence to the first-order lower
+bound at the class threshold used in `NormalizedProblem`. The fixed-instance
+contraction theorem takes `mu = mu(f)`. Since `1 - min(mu, 1/2)` is
+nonincreasing in `mu`, an instance with `mu(f) >= mu` satisfies the common
+contraction bound. The endpoint `mu(f) = 1` is covered separately by
+`endpoint_orderedSweep_eq_zero` for every full permutation.
 
 The norm corollary uses `sqrt(rho^K)`, equivalent to the printed
 `rho^(K/2)`. The factor relating squared energy to objective is **2**:
@@ -91,32 +99,12 @@ The norm corollary uses `sqrt(rho^K)`, equivalent to the printed
 
 ## Formalization boundary
 
-This is an end-to-end formalization of the central v5 mathematical
-bounds, from analytic assumptions and actual sampling to actual
-worst-case stopping thresholds. It is not merely an algebraic certificate
-with those bounds supplied as assumptions. Supporting finite matrix
-identities are reused from `MergedRpcdAudit/`.
+The theorems derive the expected function bounds and worst-case stopping
+times from analytic hypotheses and finite sampling. Supporting matrix
+identities are imported from `MergedRpcdAudit/`. The scope of the
+complexity comparison is the two-sided order in the stated regimes.
 
-Humans must still check the correspondence between the Lean definitions
-and the intended mathematical statements. Lean does not parse or certify
-the TeX, bibliography, literature comparisons, novelty, priority, or prose.
-The concise complexity headlines are read with the regimes stated in the
-body and formal theorems. Editorial revisions, such as the correction
-`norm_Q(x)^2 = 2 f(x)` and calling the quadratic stopping estimate an
-upper bound, do not alter the already checked core proofs.
-
-No exact best leading constant, strict universal RPCD advantage over
-RCD, or uniform near-`mu=1` RPCD Theta conclusion is asserted. Those
-claims are not established by v5. Historical v3-only claims remain
-available under `paper-v3`; they are not a substitute for this map.
-
-The manuscript's formal-verification paragraph still mentions a
-fixed-horizon comparison and a Euclidean obstruction. Those are retained
-historical results in `MergedRpcdAudit/`, not new v5 manuscript claims.
-The current v5 coverage is the table above. The first `paper-v5` snapshot
-remains valid for its original manuscript hash; use `paper-v5-r1` to
-identify this revised manuscript exactly.
-
-`AxiomAudit.lean` prints logical dependencies of the principal endpoints.
-No project-specific axioms, `sorry`, `admit`, or `native_decide` are used
-in the v5 proof files.
+The correspondence with the TeX and with the notation of the cited papers
+is a mathematical reading of those sources. Bibliographic, historical and
+novelty claims are outside the kernel check. `Rpcd/AxiomAudit.lean` prints
+the logical dependencies of the principal formal statements.

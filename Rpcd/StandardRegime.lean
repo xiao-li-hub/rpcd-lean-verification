@@ -1,4 +1,4 @@
-import RpcdV5.WorstCase
+import Rpcd.WorstCase
 
 /-!
 # Unrounded complexity in the standard accuracy regime
@@ -10,7 +10,7 @@ actual least worst-case stopping thresholds, not assumptions about them.
 The constants are sufficient for the stated order, not claimed optimal.
 -/
 
-namespace RpcdV5
+namespace Rpcd
 
 noncomputable section
 
@@ -71,4 +71,4 @@ theorem rcd_complexity_standard_regime {mu eps : ℝ}
 
 end
 
-end RpcdV5
+end Rpcd

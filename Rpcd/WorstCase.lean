@@ -1,8 +1,8 @@
-import RpcdV5.Upper
-import RpcdV5.RcdModel
-import RpcdV5.LowerModel
-import RpcdV5.LowerSampling
-import RpcdV5.Complexity
+import Rpcd.Upper
+import Rpcd.RcdModel
+import Rpcd.LowerModel
+import Rpcd.LowerSampling
+import Rpcd.Complexity
 
 /-!
 # Actual dimension-free worst-case ratios
@@ -13,7 +13,7 @@ manuscript's nonzero initialization for normalized strongly convex functions.
 The class includes a continuous gradient, so it is the stated C1 class.
 -/
 
-namespace RpcdV5
+namespace Rpcd
 
 open MergedRpcdAudit
 
@@ -298,4 +298,4 @@ theorem rcd_complexity_uniform_constants {mu eps : ℝ}
 
 end
 
-end RpcdV5
+end Rpcd

@@ -1,11 +1,11 @@
-import RpcdV5.Moreau
+import Rpcd.Moreau
 
 /-! Bridges from the usual convexity definition to the first-order model. -/
 
 open scoped BigOperators RealInnerProductSpace
 open Set
 
-namespace RpcdV5
+namespace Rpcd
 
 noncomputable section
 
@@ -63,4 +63,4 @@ theorem model_of_weakly_convex {n} {f : Space n → ℝ} {g : Space n → Space 
   ⟨hg, weakly_convex_first_order hg γ hc, hu⟩
 
 end
-end RpcdV5
+end Rpcd

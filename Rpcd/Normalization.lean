@@ -1,10 +1,10 @@
-import RpcdV5.Moreau
+import Rpcd.Moreau
 
 /-! Exact positive-diagonal normalization, including the gradient and update map. -/
 
 open scoped BigOperators RealInnerProductSpace
 
-namespace RpcdV5
+namespace Rpcd
 
 noncomputable section
 
@@ -186,4 +186,4 @@ theorem update_conjugacy {n} (g : Space n → Space n) (L : Fin n → ℝ)
   simpa only [normalize_toOriginal L hL, toOriginal_normalize L hL] using h.symm
 
 end
-end RpcdV5
+end Rpcd

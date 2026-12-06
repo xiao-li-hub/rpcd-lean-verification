@@ -1,9 +1,9 @@
-import RpcdV5.Sampling
+import Rpcd.Sampling
 import MergedRpcdAudit.InverseGS
 
 /-! The recursive random sweep is exactly the uniform average over all permutations. -/
 
-namespace RpcdV5
+namespace Rpcd
 open Finset BigOperators MergedRpcdAudit
 noncomputable section
 variable {ι X : Type*} [DecidableEq ι]
@@ -70,4 +70,4 @@ theorem sweepAverage_univ_permutations {n : ℕ}
   simpa using sweepAverage_permutations step φ id Function.injective_id x
 
 end
-end RpcdV5
+end Rpcd

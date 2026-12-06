@@ -1,11 +1,11 @@
-import RpcdV5.Upper
-import RpcdV5.Permutation
+import Rpcd.Upper
+import Rpcd.Permutation
 
 /-! At the normalized endpoint μ = 1 every order of one full sweep is exact. -/
 
 open scoped BigOperators RealInnerProductSpace
 
-namespace RpcdV5
+namespace Rpcd
 noncomputable section
 
 theorem Model.parameter_le_one {n} {f : Space n → ℝ} {g : Space n → Space n} {μ : ℝ}
@@ -98,4 +98,4 @@ theorem endpoint_one_epoch_expected {n} {f : Space n → ℝ} {g : Space n → S
   simp [endpoint_orderedSweep_eq_zero h hmin, hzero]
 
 end
-end RpcdV5
+end Rpcd

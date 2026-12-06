@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# The fixed three-dimensional RPCD lower example in manuscript v5
+# The fixed three-dimensional RPCD lower example in the manuscript
 
 This file reconstructs the quadratic function and its actual coordinate
 gradient updates.  The six possible permutations are enumerated bijectively,
@@ -9,7 +9,7 @@ and finite independent epoch expectations are computed exactly for every
 number of epochs.  No contraction estimate is assumed.
 -/
 
-namespace RpcdV5
+namespace Rpcd
 
 open scoped BigOperators ContDiff
 open Matrix
@@ -316,4 +316,4 @@ theorem sparseRcdExpectedRatio_exact (μ : ℝ) (hμ0 : 0 < μ) (hμ1 : μ < 1) 
   nlinarith [mul_pos hμ0 (sub_pos.mpr hμ1)]
 
 end
-end RpcdV5
+end Rpcd

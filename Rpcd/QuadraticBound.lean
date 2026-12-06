@@ -1,13 +1,13 @@
-import RpcdV5.QuadraticSweep
-import RpcdV5.Permutation
+import Rpcd.QuadraticSweep
+import Rpcd.Permutation
 
-/-! # Averaged inverse Gauss--Seidel inequality, manuscript v5
+/-! # Averaged inverse Gauss--Seidel inequality
 
 The lower bound is derived from the analytic Moreau theorem, not assumed.
 The epoch matrix below represents the actual coordinate updates.
 -/
 
-namespace RpcdV5
+namespace Rpcd
 
 open Matrix MergedRpcdAudit
 open scoped BigOperators
@@ -135,4 +135,4 @@ theorem averagedEpochEnergyMatrix_psd_regularized {n : ℕ}
     simpa [Matrix.sub_mulVec, dotProduct_sub] using sub_nonneg.mpr h
 
 end
-end RpcdV5
+end Rpcd

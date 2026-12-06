@@ -1,4 +1,11 @@
-# Verification snapshots
+# Verification history
+
+## 2026-12-06
+
+The repository root is the paper's permanent citation URL. The `Rpcd`
+package on `main` tracks the current manuscript. The V6 update checks
+the weighted uniform-coordinate step and the change from Euclidean to
+coordinate-scaled strong convexity. Prior entries document earlier work.
 
 ## paper-v5-r1 — revised manuscript v5, 2026-09-19
 

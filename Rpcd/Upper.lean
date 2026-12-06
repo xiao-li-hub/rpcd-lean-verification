@@ -1,9 +1,9 @@
-import RpcdV5.Moreau
-import RpcdV5.Sampling
+import Rpcd.Moreau
+import Rpcd.Sampling
 
 /-! # General smooth strongly convex RPCD: the complete upper-bound chain -/
 
-namespace RpcdV5
+namespace Rpcd
 
 open Finset BigOperators
 
@@ -107,4 +107,4 @@ theorem rpcd_expected_exponential {n : ℕ} {f : Space n → ℝ} {g μ}
     (mul_le_mul_of_nonneg_right hp (hmin x))
 
 end
-end RpcdV5
+end Rpcd
